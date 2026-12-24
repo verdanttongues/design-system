@@ -30,6 +30,11 @@ A `*.tokens.json` file anywhere else is an error.
 - **Aliases are whole values** (`"{color.green.600}"`), resolve to a token, and form no cycle.
 - **No `$extensions["com.figma"]`**: the import strips Figma's ids and scopes.
 - **No token value names a URL.**
+- **Breakpoints are `breakpoint.<name>` primitives, each a minimum width in `px`** (`core` A531):
+  `xs` 375 · `sm` 640 · `md` 768 · `lg` 1024 · `xl` 1280 · `2xl` 1536. A layout applies from its
+  breakpoint up to, not including, the next. **`xs` is the design width, never a query**: a site's
+  styles under no width query are `xs`'s. Sites write `sm`–`2xl` as `em` lower bounds (÷ 16) and
+  check them against `dist/tokens.json`; how, and why, is CLAUDE.md → §4.
 - Colours are `#rrggbb` / `#rrggbbaa` strings or DTCG objects (`{ colorSpace, components, alpha }`);
   contrast is computed in sRGB, and a non-sRGB colour needs its `hex` fallback. Dimensions are
   `{ value, unit }` in `px` or `rem`. A typography token holds `fontFamily`, `fontSize`,

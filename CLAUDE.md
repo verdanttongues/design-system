@@ -1,8 +1,9 @@
-# Design system — the single source of design truth for the two public sites
+# Design system — the single source of design truth for the public sites and the dashboard
 
 **This file bootstraps a separate repository**, `verdanttongues/design-system`. It is the design
-for the design tokens both public sites build from — the [marketing site](marketing-site.md) and
-the [documentation site](documentation-site.md) — and that the [Sanity Studio](sanity-studio.md)
+for the design tokens three sites build from — the [marketing site](marketing-site.md), the
+[documentation site](documentation-site.md) and the [dashboard](tenant-dashboard.md)
+([A531](decisions.md)) — and that the [Sanity Studio](sanity-studio.md)
 reads for its theme-colour choices: where design is made, how it enters the repository, what the
 repository produces, and how the sites take it. Copy it into the new repository as `CLAUDE.md`,
 and [`design-system.env.example`](design-system.env.example) beside it as `.env.example`
@@ -99,6 +100,7 @@ import). Figma's own naming is kept; the import renames:
 | A **primitive** variable collection | The palette and scales as raw values: `Color/Green/600`, `Space/4` (number, scoped) | `tokens/primitive/` |
 | A **semantic** variable collection | Uses, **each an alias of a primitive variable**, never a raw value, each with a description: `Color/Text/Default` | `tokens/semantic/` |
 | Variable groups `Type/<name>/` and `Shadow/<name>/` | Typography as Font Family, Font Size, Font Weight, Line Height, Letter Spacing (DS7); shadows as Color, X, Y, Blur, Spread — each group combined into one token | `tokens/primitive/` |
+| Variable group `Breakpoint/` in the primitive collection | The six breakpoints as numbers scoped Width/height: `XS` 375, `SM` 640, `MD` 768, `LG` 1024, `XL` 1280, `2XL` 1536 ([A531](decisions.md); §4) | `tokens/primitive/`, as `breakpoint.xs` … `breakpoint.2xl` |
 | A **Contrast pairs** frame on the Semantic page | Each text-on-background pair a site renders, and its size (body, large, UI) | `tokens/contrast-pairs.json`, copied at import |
 | The **Icons** page | Favicon, app icons, logo marks as vector frames, each marked VT-made or licensed | `icons/` and `icons/licences.json` |
 
@@ -112,7 +114,7 @@ refused, and a rename in Figma renames the token. A semantic name says its use, 
 
 - **`dist/tokens.css`** — every token as a CSS custom property on `:root`, with each mode (e.g.
   dark) as a `[data-mode="<mode>"]` block of its overrides (DS3). Each site imports it into its own
-  CSS, so it is bundled and hashed with the site. **Until GA there is no mode**: both sites ship
+  CSS, so it is bundled and hashed with the site. **Until GA there is no mode**: every site ships
   light only, and dark mode is a GA deliverable ([A396](decisions.md)), since the Starter plan has
   no variable modes.
 - **`dist/tokens.json`** — flat name → value, for the Studio's theme-colour list and for tests; one
@@ -136,9 +138,27 @@ refused, and a rename in Figma renames the token. A semantic name says its use, 
   site only when that site bumps the SHA in a reviewed change.
 - **Releases are tagged `design-v<major>.<minor>.<patch>`.** Removing or renaming a semantic token is
   a major release.
-- **The marketing site and the docs site** import `dist/tokens.css` and the `@font-face` rules,
-  and copy `icons/`. Neither defines a colour, size or font of its own outside its components'
-  use of tokens.
+- **The marketing site, the docs site and the dashboard** import `dist/tokens.css` and the
+  `@font-face` rules, and copy `icons/` ([A531](decisions.md) adds the dashboard). None defines a
+  colour, size, font or breakpoint of its own outside its components' use of tokens.
+- **Breakpoints reach a site as numbers held by a check** ([A531](decisions.md)), because a CSS
+  custom property cannot appear in a media query:
+  - **Each breakpoint is a minimum width.** A layout applies from its breakpoint up to, not
+    including, the next: `SM` 640–767, `MD` 768–1023, `LG` 1024–1279, `XL` 1280–1535, `2XL` 1536 and
+    above. **`XS` (375) is the design width, never a query** — the styles under no width query are
+    `XS`'s, apply below 640 (narrower than 375 included), and 375 is the narrowest width designed
+    and tested.
+  - **A site writes them mobile-first, as a lower bound in `em` at 16 px, in range syntax**:
+    `@media (width >= 40em)` `SM` · `48em` `MD` · `64em` `LG` · `80em` `XL` · `96em` `2XL`. Never an
+    upper bound (`max-width`, `<`, `<=`), a `px` width, or a width between breakpoints. `em` follows
+    a visitor's default text size; `px` would not.
+  - **Each site's CI holds it**: it reads `dist/tokens.json` from the pinned design system and fails
+    on any width condition in its built CSS's media queries that breaks the rule above. This
+    repository's CI cannot see a site's CSS, so the check lives in each site.
+  - **Script that needs a breakpoint** (`matchMedia`) imports it from `dist/tokens.json` at build,
+    never as a literal.
+  - **Changing a breakpoint** is a Figma change, a release here, and a SHA bump with its CSS edit in
+    each site — the check fails a site until both land.
 - **The Studio** imports `dist/tokens.json` to build the theme-colour list ([A389](decisions.md)).
   It ships nothing visual from here.
 
