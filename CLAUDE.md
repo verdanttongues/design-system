@@ -22,9 +22,8 @@ reads a developer's local values (§6). Launch Claude inside this repository; to
 second.
 
 **Decided 2026-11-13 ([A388](decisions.md)); the repository was created and scaffolded the same
-day**: the build, the §5 checks and CI exist, with no tokens, fonts or icons in them. The Figma file
-exists, on the Starter plan, with test variables only: the pipeline below is decided and built, the
-import and the first design are not. **The
+day**. The Figma file exists, on the Starter plan, and the pipeline below is built, the import
+included; the first design was imported on 2026-12-29 and is not yet released (§8). **The
 repository's own decisions** — its token layout, mode selector and stack — are `DS<n>` rows in its
 `docs/decisions.md`, never here.
 
@@ -101,7 +100,7 @@ import). Figma's own naming is kept; the import renames:
 | A **semantic** variable collection | Uses, **each an alias of a primitive variable**, never a raw value, each with a description: `Color/Text/Default` | `tokens/semantic/` |
 | Variable groups `Type/<name>/` and `Shadow/<name>/` | Typography as Font Family, Font Size, Font Weight, Line Height, Letter Spacing (DS7); shadows as Color, X, Y, Blur, Spread — each group combined into one token | `tokens/primitive/` |
 | Variable group `Breakpoint/` in the primitive collection | The six breakpoints as numbers scoped Width/height: `XS` 375, `SM` 640, `MD` 768, `LG` 1024, `XL` 1280, `2XL` 1536 ([A531](decisions.md); §4) | `tokens/primitive/`, as `breakpoint.xs` … `breakpoint.2xl` |
-| A **Contrast pairs** frame on the Semantic page | Each text-on-background pair a site renders, and its size (body, large, UI) | `tokens/contrast-pairs.json`, copied at import |
+| A **Contrast pairs** frame on the Semantic page | Each text-on-background pair a site renders, and its size (body, large, UI) | `tokens/contrast-pairs.json`, kept by hand: the export holds no frames |
 | The **Icons** page | Favicon, app icons, logo marks as vector frames, each marked VT-made or licensed | `icons/` and `icons/licences.json` |
 
 **Every variable has a specific scope** — the scope is how a bare number becomes a size, and
@@ -121,8 +120,11 @@ refused, and a rename in Figma renames the token. A semantic name says its use, 
   `dist/tokens.<mode>.json` per mode. **`dist/` is committed** (§5.2).
 - **`fonts/`** — self-hosted WOFF2 files and their `@font-face` rules, with each font's licence
   file beside it. **A font's licence must allow self-hosting and embedding in a website**, and is
-  an item under [L20](decisions.md) (third-party licences) before the first font ships.
-- **`icons/`** — the favicon set, the app icons and the logo marks. Sites copy them into their
+  an item under [L20](decisions.md) (third-party licences) before the first font ships — for Mulish
+  and DM Mono, met by the risk accepted on 2026-12-29 (§8).
+- **`icons/`** — the favicon set, the app icons, the logo marks and the interface icons. **A site
+  places an icon or logo as inline SVG in its HTML, never as an image** (DS11), so one file is coloured
+  from the tokens in every state; the favicon and app icons are files. Sites copy them into their
   build output; they are never served from Sanity's CDN.
 - **The style guide** — a static page generated from the tokens: colour swatches with the contrast
   of each declared text/background pair, the type scale, spacing, shadows, fonts and icons.
@@ -139,7 +141,7 @@ refused, and a rename in Figma renames the token. A semantic name says its use, 
 - **Releases are tagged `design-v<major>.<minor>.<patch>`.** Removing or renaming a semantic token is
   a major release.
 - **The marketing site, the docs site and the dashboard** import `dist/tokens.css` and the
-  `@font-face` rules, and copy `icons/` ([A531](decisions.md) adds the dashboard). None defines a
+  `@font-face` rules, inline the SVGs from `icons/` and copy its favicon and app icons ([A531](decisions.md) adds the dashboard). None defines a
   colour, size, font or breakpoint of its own outside its components' use of tokens.
 - **Breakpoints reach a site as numbers held by a check** ([A531](decisions.md)), because a CSS
   custom property cannot appear in a media query:
@@ -194,19 +196,24 @@ L32's events reopen it for Sanity. Font licences are [L20](decisions.md)'s.
 
 ## 8. Status and open items
 
-- **The Figma file exists**, with test variables only; the first design produces the first export.
+- **The Figma file exists** and holds the first design, the marketing site's `mono` theme, light only
+  (DS9). Its export was imported on 2026-12-29.
 - **The Figma plan is Starter** (recorded 2026-11-17, [A396](decisions.md)): no variable modes,
   one team, one folder, three files. The seat type is not recorded. **Starter exports variables**
   (confirmed 2026-11-18, [A398](decisions.md)); the REST API is not used.
-- **The typefaces** are not chosen; each needs its licence checked under L20 first.
-- **The repository is scaffolded** (2026-11-13) with no design in it: the build, the §5 checks
-  and CI run over an empty `tokens/`, `fonts/` and `icons/`. **The import (§2) is not written** — it
-  is built against the test exports `docs/figma-export.md` records. No release is tagged; the first is `design-v0.1.0`, once
-  the first token set lands. Neither site is scaffolded.
+- **The typefaces are Mulish and DM Mono**, both under the SIL Open Font License 1.1; the interface
+  icons are drawn from Hugeicons' free set, MIT; the logo is VT's own (DS10). **They ship on the
+  public sites before counsel answers [L20](decisions.md): the Researcher accepted the risk on
+  2026-12-29.** Each site publishes a third-party licences page with their notices; the dashboard still
+  waits for L20 ([open-source-licences](legal/open-source-licences.md), question 11).
+- **The repository is scaffolded** (2026-11-13) and **the import (§2) is written** (2026-12-29),
+  except for `Shadow/` groups, which it refuses until an export shows their shape. The first tokens,
+  fonts and icons are in. No release is tagged; the first is `design-v0.1.0`. **The favicon set and
+  the app icons come in a later release.** The documentation site is not scaffolded.
 
 ## Commands
 
-Verified at scaffold, except `import`, which is not written yet.
+Verified 2026-12-29.
 
 ```sh
 npm run build        # every check, then Style Dictionary → dist/ (commit what it writes)
@@ -214,5 +221,5 @@ npm test             # DTCG validity, contrast, no other origin, licences, and t
 npm run check:dist   # fails unless the committed dist/ equals a fresh build — CI runs it
 npm run styleguide   # the generated style guide → build/styleguide/index.html
 npm run import -- <folder of export zips>
-                     # NOT WRITTEN: A → tokens/, plus the report; reads files only, no token
+                     # A → tokens/, plus build/import-report.md; one refusal and nothing is written
 ```

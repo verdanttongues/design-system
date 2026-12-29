@@ -1,4 +1,43 @@
 {
   "$description": "Every file under icons/, keyed by its path under icons/: { \"source\": \"vt\" } for VT-made, or { \"source\": \"licensed\", \"licence\": \"<path under icons/>\" } (CLAUDE.md → §5.5).",
-  "icons": {}
+  "icons": {
+    "about.svg": {
+      "source": "licensed",
+      "licence": "licences/hugeicons.txt"
+    },
+    "blog.svg": {
+      "source": "licensed",
+      "licence": "licences/hugeicons.txt"
+    },
+    "connect.svg": {
+      "source": "licensed",
+      "licence": "licences/hugeicons.txt"
+    },
+    "contact.svg": {
+      "source": "licensed",
+      "licence": "licences/hugeicons.txt"
+    },
+    "logo-XS-default.svg": {
+      "source": "vt"
+    },
+    "logo-XS-hover.svg": {
+      "source": "vt"
+    },
+    "menu-toggle_state-closed.svg": {
+      "source": "licensed",
+      "licence": "licences/hugeicons.txt"
+    },
+    "menu-toggle_state-open.svg": {
+      "source": "licensed",
+      "licence": "licences/hugeicons.txt"
+    },
+    "privacy.svg": {
+      "source": "licensed",
+      "licence": "licences/hugeicons.txt"
+    },
+    "terms.svg": {
+      "source": "licensed",
+      "licence": "licences/hugeicons.txt"
+    }
+  }
 }

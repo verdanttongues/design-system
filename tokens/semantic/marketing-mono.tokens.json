@@ -1,0 +1,270 @@
+{
+  "color": {
+    "surface": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.fundamental.white}"
+      },
+      "margin": {
+        "$type": "color",
+        "$value": "{color.neutral.verdant.400}"
+      },
+      "primary": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.50}"
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.200}"
+        },
+        "sunken": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.500}"
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "{color.olive.50}"
+        }
+      },
+      "brand": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.300}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.accent.lime}"
+        },
+        "press": {
+          "$type": "color",
+          "$value": "{color.accent.neon}"
+        }
+      },
+      "nav": {
+        "bar": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.700}"
+        },
+        "toggle": {
+          "open": {
+            "default": {
+              "$type": "color",
+              "$value": "{color.neutral.verdant.800}"
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{color.accent.lime}"
+            },
+            "press": {
+              "$type": "color",
+              "$value": "{color.accent.neon}"
+            }
+          },
+          "closed": {
+            "default": {
+              "$type": "color",
+              "$value": "{color.neutral.verdant.800}"
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{color.accent.lime}"
+            },
+            "press": {
+              "$type": "color",
+              "$value": "{color.accent.neon}"
+            }
+          }
+        },
+        "item": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.verdant.600}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.accent.lime}"
+          },
+          "press": {
+            "$type": "color",
+            "$value": "{color.accent.neon}"
+          }
+        },
+        "item-secondary": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.verdant.800}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.neutral.verdant.400}"
+          },
+          "press": {
+            "$type": "color",
+            "$value": "{color.accent.neon}"
+          }
+        },
+        "icon": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.verdant.400}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.accent.neon}"
+          },
+          "press": {
+            "$type": "color",
+            "$value": "{color.accent.lime}"
+          }
+        },
+        "icon-secondary": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.neutral.verdant.700}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.accent.lime}"
+          },
+          "press": {
+            "$type": "color",
+            "$value": "{color.accent.lime}"
+          }
+        }
+      },
+      "header": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.50}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.50}"
+        },
+        "press": {
+          "$type": "color",
+          "$value": "{color.accent.lime}"
+        }
+      }
+    },
+    "border": {
+      "focus": {
+        "$type": "color",
+        "$value": "{color.neutral.verdant.900}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.red.600}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.amber.600}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.600}"
+      },
+      "nav": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.900}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.accent.neon}"
+        },
+        "press": {
+          "$type": "color",
+          "$value": "{color.accent.lime}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{color.fundamental.white}"
+        },
+        "toggle": {
+          "open": {
+            "$type": "color",
+            "$value": "{color.violet.900}"
+          },
+          "closed": {
+            "$type": "color",
+            "$value": "{color.neutral.verdant.500}"
+          }
+        }
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.fundamental.black}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.violet.800}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.neutral.verdant.600}"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.fundamental.white}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.teal.700}"
+      },
+      "link-hover": {
+        "$type": "color",
+        "$value": "{color.teal.800}"
+      },
+      "link-press": {
+        "$type": "color",
+        "$value": "{color.teal.900}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.red.900}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.amber.900}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.green.900}"
+      },
+      "nav": {
+        "label": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.fundamental.white}"
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.fundamental.black}"
+          },
+          "press": {
+            "$type": "color",
+            "$value": "{color.fundamental.black}"
+          }
+        }
+      },
+      "title": {
+        "default": {
+          "$type": "color",
+          "$value": "{color.neutral.verdant.900}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.fundamental.black}"
+        },
+        "press": {
+          "$type": "color",
+          "$value": "{color.fundamental.black}"
+        }
+      }
+    }
+  }
+}

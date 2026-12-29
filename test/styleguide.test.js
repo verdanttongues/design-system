@@ -7,12 +7,12 @@ import { renderStyleguide } from '../lib/styleguide.js';
 import { makeRepo, VALID } from './helpers.js';
 
 test('the style guide shows each colour per mode, each pair with its ratio, and every token', () => {
-  const root = makeRepo({ ...VALID, 'icons/logo.svg': '<svg/>', 'icons/licences.json': { icons: { 'logo.svg': { source: 'vt' } } } });
+  const root = makeRepo({ ...VALID, 'icons/logo.svg': '<svg id="logo"/>', 'icons/licences.json': { icons: { 'logo.svg': { source: 'vt' } } } });
   const html = renderStyleguide(root, checkAll(root));
   assert.match(html, /<td data-mode="dark"><span class="swatch" style="background:var\(--color-text-default\)"><\/span><code>#ffffff<\/code>/);
   assert.match(html, /<td>base<\/td>.*?<td>body<\/td><td>[0-9.]+:1<\/td><td>4\.5:1<\/td><td>AA<\/td>/s);
   assert.match(html, /<td>dark<\/td>/);
-  assert.match(html, /<img src="icons\/logo\.svg"/);
+  assert.match(html, /<figure><svg id="logo"\/>/);
   assert.match(html, /<code>space\.4<\/code>/);
   assert.doesNotMatch(html, /https?:\/\//, 'the page itself names no other origin');
 });

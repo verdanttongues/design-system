@@ -1,5 +1,29 @@
 /*
  * @font-face rules for the self-hosted fonts in this folder (CLAUDE.md → §3).
  * Each url() is relative to this file and names a .woff2 here; nothing names another origin.
- * No font is chosen yet: each needs its licence checked under core L20 first.
+ * Mulish is a variable font: one file per style covers every weight from 200 to 1000.
  */
+
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('mulish/mulish-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Mulish';
+  font-style: italic;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('mulish/mulish-italic-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('dm-mono/dm-mono-regular.woff2') format('woff2');
+}
