@@ -29,6 +29,6 @@
     "import": "node scripts/import.js"
   },
   "devDependencies": {
-    "style-dictionary": "5.8.0"
+    "style-dictionary": "5.8.1"
   }
 }
