@@ -23,7 +23,7 @@ second.
 
 **Decided 2026-11-13 ([A388](decisions.md)); the repository was created and scaffolded the same
 day**. The Figma file exists, on the Starter plan, and the pipeline below is built, the import
-included; the first design was imported on 2026-12-29 and is not yet released (§8). **The
+included; the first design was imported and released on 2026-12-29 (§8). **The
 repository's own decisions** — its token layout, mode selector and stack — are `DS<n>` rows in its
 `docs/decisions.md`, never here.
 
@@ -135,8 +135,10 @@ refused, and a rename in Figma renames the token. A semantic name says its use, 
 ## 4. How the sites and the Studio take it
 
 - **A git dependency pinned to a commit SHA**, e.g.
-  `"@verdanttongues/design-system": "github:verdanttongues/design-system#<sha>"` with the release tag
-  in a comment — the same rule as pinned actions ([A307](decisions.md)). A design change reaches a
+  `"@verdanttongues/design-system": "github:verdanttongues/design-system#<sha>"` — the same rule as
+  pinned actions ([A307](decisions.md)). `package.json` holds no comment, so the release tag is named in
+  the message of the commit that sets the pin. The SHA is the commit's, from
+  `git rev-parse "design-v<version>^{commit}"`, never the tag object's. A design change reaches a
   site only when that site bumps the SHA in a reviewed change.
 - **Releases are tagged `design-v<major>.<minor>.<patch>`.** Removing or renaming a semantic token is
   a major release.
@@ -208,8 +210,9 @@ L32's events reopen it for Sanity. Font licences are [L20](decisions.md)'s.
   waits for L20 ([open-source-licences](legal/open-source-licences.md), question 11).
 - **The repository is scaffolded** (2026-11-13) and **the import (§2) is written** (2026-12-29),
   except for `Shadow/` groups, which it refuses until an export shows their shape. The first tokens,
-  fonts and icons are in. No release is tagged; the first is `design-v0.1.0`. **The favicon set and
-  the app icons come in a later release.** The documentation site is not scaffolded.
+  fonts and icons are in. **The first release is `design-v0.1.0`** (2026-12-29), commit
+  `8d5bc21922ddfa4b63441d8dc642e76a9493086e`. **The favicon set and the app icons come in a later
+  release.** The documentation site is not scaffolded.
 
 ## Commands
 
